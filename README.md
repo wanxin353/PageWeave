@@ -1,13 +1,21 @@
 # 页间 PageWeave 0.2.2
 
-Windows x64 桌面预览版。在一个窗口里编辑 Word、Excel 表格、PowerPoint 演示文稿、PDF、纯文本和思维导图。基本编辑和放映可以离线完成，无需安装 Microsoft Office 或注册账号。工作目录名为 TextFlow。
+Windows x64 桌面预览版。可在同一窗口编辑 Word、Excel、PowerPoint、PDF、纯文本和思维导图。基本编辑和放映可以离线完成，无需安装 Microsoft Office 或注册账号。
 
-## 运行
+## 下载与打开
 
-- **直接启动**　双击 `release\PageWeave\PageWeave.exe`。保留同目录下的资源与运行库。
-- **便携版**　将 `PageWeave-Portable-x64.zip` 完整解压，再打开其中的 `PageWeave\PageWeave.exe`。
-- **安装版**　运行 `PageWeave-Setup-x64.exe`。安装器按当前用户安装，可以选择桌面快捷方式和各文件格式的“打开方式”菜单项。它不会强行接管已有的默认程序。当前构建未使用代码签名证书。
-- 安装版与便携版默认使用同一 Windows 用户的应用数据目录。便携版免安装，草稿和偏好仍存放在本机。
+**[下载 Windows 安装版（推荐）](https://github.com/wanxin353/PageWeave/releases/latest/download/PageWeave-Setup-x64.exe)**　·　[下载免安装便携版](https://github.com/wanxin353/PageWeave/releases/latest/download/PageWeave-Portable-x64.zip)　·　[查看最新版本和校验文件](https://github.com/wanxin353/PageWeave/releases/latest)
+
+任选一种方式即可。下载应用不需要登录 GitHub。
+
+| 版本 | 如何打开 |
+| --- | --- |
+| 安装版 | 双击 `PageWeave-Setup-x64.exe`，按提示安装。完成后从开始菜单搜索「页间」，或使用安装时创建的桌面快捷方式。 |
+| 便携版 | 将 `PageWeave-Portable-x64.zip` 完整解压，打开 `PageWeave` 文件夹，双击 `PageWeave.exe`。请保留同目录下的资源和运行库。 |
+
+GitHub 首页的 **Code → Download ZIP** 下载的是源代码。可直接运行的程序放在 [Releases 发布页](https://github.com/wanxin353/PageWeave/releases)，展开 **Assets** 即可找到安装包和便携包。
+
+当前预览版尚未进行代码签名。安装版和便携版共用当前 Windows 用户的本地草稿和偏好设置。
 
 ## 使用表格和演示文稿
 
@@ -69,6 +77,8 @@ Windows x64 桌面预览版。在一个窗口里编辑 Word、Excel 表格、Pow
 - 界面以简体中文为主。设置中的语言选项针对 Word、表格和演示编辑组件，部分提示仍使用英文。首版未接入 AI、OCR 或代码编译运行功能。大文件性能与其他 Windows 环境尚未系统验收。
 
 ## 开发与验证
+
+`release` 是打包时在本机生成的目录，已由 `.gitignore` 排除。执行 `npm.cmd run dist` 后，可双击 `release\PageWeave\PageWeave.exe` 测试应用。
 
 使用 Windows x64 和 Node.js 22。首次构建需联网获取 npm 依赖、Electron 运行库和 NSIS 工具。程序使用 Electron 中的 Node SQLite，安装后主要编辑功能离线运行。
 
